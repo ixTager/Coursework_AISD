@@ -127,11 +127,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdjacencyList.h" />
-    <ClInclude Include="DisjoinSet.h" />
     <ClInclude Include="DisjointSet.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="DynamicArray.h" />
     <ClInclude Include="AdjacencyMatrix.h" />
+    <ClInclude Include="graph.h" />
     <ClInclude Include="IncidenceMatrix.h" />
     <ClInclude Include="Kruskal.h" />
     <ClInclude Include="MergeSort.h" />
