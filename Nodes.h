@@ -1,11 +1,8 @@
 #pragma once
-#include <iostream>
-
-using namespace std;
 
 struct Vertex {
 	int index;
-	string& name;
+	std::string name;
 };
 
 struct Edge {

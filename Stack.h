@@ -1,47 +1,52 @@
 #pragma once
 
-#include <iostream>
 #include "DoublyLinkedList.h"
+#include <stdexcept>
 
 template <typename T>
 class Stack {
 private:
-	DoublyLinkedList<T> list;
-	int capacity;
+    DoublyLinkedList<T> list;
 
 public:
-	Stack() : capacity(0) {}
+    Stack() {}
 
-	void push(T* val) {
-		list.add(0, val);
-		capacity++;
-	}
+    Stack(const Stack&) = delete;
+    Stack& operator=(const Stack&) = delete;
 
-	void pop() {
-		if (isEmpty()) return;
+    void push(const T& val) {
+        list.add(0, val);
+    }
 
-		list.remove(0);
-		capacity--;
-	}
+    void pop() {
+        if (isEmpty()) {
+            return;
+        }
 
-	T* getFirstElement() {
-		if (isEmpty()) return nullptr;
+        list.remove(0);
+    }
 
-		auto top = list.getByIndex(0);
-		return top->data;
-	}
+    T& top() {
+        if (isEmpty()) {
+            throw std::out_of_range("Stack is empty");
+        }
 
-	bool isEmpty() {
-		return capacity == 0 ? true : false;
-	}
+        return list.getByIndex(0)->data;
+    }
 
-	int size() { return capacity; }
+    const T& top() const {
+        if (isEmpty()) {
+            throw std::out_of_range("Stack is empty");
+        }
 
-	~Stack() {
-		while (!isEmpty()) {
-			delete getFirstElement();
-			pop();
-		}
-	}
+        return list.getByIndex(0)->data;
+    }
 
+    bool isEmpty() const {
+        return list.isEmpty();
+    }
+
+    int size() const {
+        return list.size();
+    }
 };

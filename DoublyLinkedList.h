@@ -1,110 +1,147 @@
 #pragma once
-#include <iostream>
 
 template <typename T>
 class DoublyLinkedList {
 public:
-	struct Node {
-		T* data;
-		Node* prev;
-		Node* next;
+    struct Node {
+        T data;
+        Node* prev;
+        Node* next;
 
-		Node(T* val) : data(val), prev(nullptr), next(nullptr) {}
-	};
+        Node(const T& val)
+            : data(val), prev(nullptr), next(nullptr) {
+        }
+    };
 
 private:
-	Node* head;
+    Node* head;
+    Node* tail;
+    int length;
 
 public:
-	DoublyLinkedList() : head(nullptr) {}
+    DoublyLinkedList() : head(nullptr), tail(nullptr), length(0) {}
 
-	DoublyLinkedList(T* val) {
-		this->head = new Node(val);
-	}
+    DoublyLinkedList(const T& val) : head(nullptr), tail(nullptr), length(0) {
+        add(0, val);
+    }
 
-	Node* getByIndex(int index) {
-		int i = 0;
-		Node* current = head;
-		while (current != nullptr) {
-			if (i == index) return current;
-			i++;
-			current = current->next;
-		}
-		return nullptr;
-	}
+    DoublyLinkedList(const DoublyLinkedList&) = delete;
+    DoublyLinkedList& operator=(const DoublyLinkedList&) = delete;
 
-	Node* getByVal(T* data) {
-		Node* current = head;
-		while (current != nullptr) {
-			if (current->data == data) return current;
-			current = current->next;
-		}
-		return nullptr;
-	}
+    Node* getByIndex(int index) const {
+        if (index < 0 || index >= length) {
+            return nullptr;
+        }
 
-	void add(int index, T* data) {
-		Node* newNode = new Node(data);
+        Node* current;
 
-		if (head == nullptr) {
-			head = newNode;
-			return;
-		}
+        if (index < length / 2) {
+            current = head;
 
-		if (index == 0) {
-			newNode->next = head;
-			head->prev = newNode;
-			head = newNode;
-		}
-		else {
-			Node* current = getByIndex(index);
+            for (int i = 0; i < index; i++) {
+                current = current->next;
+            }
+        }
+        else {
+            current = tail;
 
-			if (current != nullptr) {
-				newNode->next = current;
-				newNode->prev = current->prev;
-				if (current->prev != nullptr) {
-					current->prev->next = newNode;
-				}
-				current->prev = newNode;
-			}
-			else {
-				Node* last = head;
-				while (last->next != nullptr) {
-					last = last->next;
-				}
-				last->next = newNode;
-				newNode->prev = last;
-			}
-		}
-	}
+            for (int i = length - 1; i > index; i--) {
+                current = current->prev;
+            }
+        }
 
-	void remove(int index) {
-		if (head == nullptr) return;
+        return current;
+    }
 
-		if (index == 0) {
-			Node* temp = head;
-			head = head->next;
-			if (head != nullptr) {
-				head->prev = nullptr;
-			}
-			delete temp;
-		}
-		else {
-			Node* toDelete = getByIndex(index);
-			if (toDelete == nullptr) return;
+    Node* getByVal(const T& data) const {
+        Node* current = head;
 
-			if (toDelete->next != nullptr) {
-				toDelete->next->prev = toDelete->prev;
-			}
-			if (toDelete->prev != nullptr) {
-				toDelete->prev->next = toDelete->next;
-			}
-			delete toDelete;
-		}
-	}
+        while (current != nullptr) {
+            if (current->data == data) {
+                return current;
+            }
 
-	~DoublyLinkedList() {
-		while (head != nullptr) {
-			remove(0);
-		}
-	}
+            current = current->next;
+        }
+
+        return nullptr;
+    }
+
+    void add(int index, const T& data) {
+        if (index < 0 || index > length) {
+            return;
+        }
+
+        Node* newNode = new Node(data);
+
+        if (head == nullptr) {
+            head = newNode;
+            tail = newNode;
+        }
+        else if (index == 0) {
+            newNode->next = head;
+            head->prev = newNode;
+            head = newNode;
+        }
+        else if (index == length) {
+            newNode->prev = tail;
+            tail->next = newNode;
+            tail = newNode;
+        }
+        else {
+            Node* current = getByIndex(index);
+
+            newNode->next = current;
+            newNode->prev = current->prev;
+
+            current->prev->next = newNode;
+            current->prev = newNode;
+        }
+
+        length++;
+    }
+
+    void remove(int index) {
+        Node* toDelete = getByIndex(index);
+
+        if (toDelete == nullptr) {
+            return;
+        }
+
+        if (toDelete->prev != nullptr) {
+            toDelete->prev->next = toDelete->next;
+        }
+        else {
+            head = toDelete->next;
+        }
+
+        if (toDelete->next != nullptr) {
+            toDelete->next->prev = toDelete->prev;
+        }
+        else {
+            tail = toDelete->prev;
+        }
+
+        delete toDelete;
+        length--;
+    }
+
+    int size() const {
+        return length;
+    }
+
+    bool isEmpty() const {
+        return length == 0;
+    }
+
+    ~DoublyLinkedList() {
+        while (head != nullptr) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
+
+        tail = nullptr;
+        length = 0;
+    }
 };

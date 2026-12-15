@@ -1,48 +1,52 @@
 #pragma once
 
-#include <iostream>
 #include "DoublyLinkedList.h"
+#include <stdexcept>
 
 template <typename T>
 class Queue {
 private:
-	DoublyLinkedList<T> list;
-	int capacity;
+    DoublyLinkedList<T> list;
 
 public:
-	Queue() : capacity(0) {}
+    Queue() {}
 
-	void push(T* val) {
-		if (capacity > 0) list.add(capacity - 1, val);
-		else list.add(0, val);
-		capacity++;
-	}
+    Queue(const Queue&) = delete;
+    Queue& operator=(const Queue&) = delete;
 
-	void pop() {
-		if (isEmpty()) return;
+    void push(const T& val) {
+        list.add(list.size(), val);
+    }
 
-		list.remove(0);
-		capacity--;
-	}
+    void pop() {
+        if (isEmpty()) {
+            return;
+        }
 
-	T* getFirstElement() {
-		if (isEmpty()) return nullptr;
+        list.remove(0);
+    }
 
-		auto top = list.getByIndex(0);
-		return top->data;
-	}
+    T& front() {
+        if (isEmpty()) {
+            throw std::out_of_range("Queue is empty");
+        }
 
-	bool isEmpty() {
-		return capacity == 0;
-	}
+        return list.getByIndex(0)->data;
+    }
 
-	int size() { return capacity; }
+    const T& front() const {
+        if (isEmpty()) {
+            throw std::out_of_range("Queue is empty");
+        }
 
-	~Queue() {
-		while (!isEmpty()) {
-			delete getFirstElement();
-			pop();
-		}
-	}
+        return list.getByIndex(0)->data;
+    }
 
+    bool isEmpty() const {
+        return list.isEmpty();
+    }
+
+    int size() const {
+        return list.size();
+    }
 };
