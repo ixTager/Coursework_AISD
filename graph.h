@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "DynamicArray.h"
@@ -58,7 +57,6 @@ public:
             throw std::out_of_range("Invalid vertex index");
         }
 
-        // Проверка уникальности имени
         for (int i = 0; i < countVertex; i++) {
             if (i != index && vertices.get(i).name == name) {
                 throw std::invalid_argument("Duplicate vertex name");
@@ -107,7 +105,7 @@ public:
         return vertices.get(index);
     }
 
-    Edge& getEdge(int index) {
+    const Edge& getEdge(int index) const {
         if (index < 0 || index >= edges.size()) {
             throw std::out_of_range("Invalid edge index");
         }
@@ -115,15 +113,15 @@ public:
         return edges.get(index);
     }
 
-    int getWeight(int firstIndex, int secondIndex) {
-        return adjacencyMatrix.getWeight(firstIndex, secondIndex);
-    }
+    int getWeight(int firstIndex, int secondIndex) const {
+    return adjacencyMatrix.getWeight(firstIndex, secondIndex);
+}
 
-    bool hasEdge(int firstIndex, int secondIndex) {
-        return adjacencyMatrix.hasEdge(firstIndex, secondIndex);
-    }
+bool hasEdge(int firstIndex, int secondIndex) const {
+    return adjacencyMatrix.hasEdge(firstIndex, secondIndex);
+}
 
-    int getVertexCount() {
+    int getVertexCount() const {
         return countVertex;
     }
 
