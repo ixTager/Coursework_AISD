@@ -1,58 +1,87 @@
-#include <iostream>
+#pragma once
+
 #include "DynamicArray.h"
-#include <stdexcept>
+#include "Nodes.h"
 
 class MergeSort {
 private:
-    static void merge(DynamicArray<double>& list, int start, int mid, int end) {
-        DynamicArray<double> temp;
+    static bool lessEdge(const Edge& first, const Edge& second) {
+        if (first.weight != second.weight) {
+            return first.weight < second.weight;
+        }
+
+        if (first.indexVertexFrom != second.indexVertexFrom) {
+            return first.indexVertexFrom < second.indexVertexFrom;
+        }
+
+        return first.indexVertexTo < second.indexVertexTo;
+    }
+
+    static void merge(DynamicArray<Edge>& list, DynamicArray<Edge>& temp, int start, int mid, int end) {
         int left = start;
         int right = mid + 1;
 
+        int current = start;
+
         while (left <= mid && right <= end) {
-            if (list.get(left) <= list.get(right)) {
-                temp.add(temp.size(), list.get(left));
+            if (!lessEdge(list.get(right), list.get(left))) {
+                temp.set(current, list.get(left));
                 left++;
             }
             else {
-                temp.add(temp.size(), list.get(right));
+                temp.set(current, list.get(right));
                 right++;
             }
+
+            current++;
         }
 
         while (left <= mid) {
-            temp.add(temp.size(), list.get(left));
+            temp.set(current, list.get(left));
             left++;
+            current++;
         }
 
         while (right <= end) {
-            temp.add(temp.size(), list.get(right));
+            temp.set(current, list.get(right));
             right++;
+            current++;
         }
 
-        for (int i = 0; i < temp.size(); i++) {
-            list.set(start + i, temp.get(i));
+        for (int i = start; i <= end; i++) {
+            list.set(i, temp.get(i));
         }
     }
 
-    static void sort(DynamicArray<double>& list, int start, int end) {
-        if (start >= end) return;
+    static void sort(DynamicArray<Edge>& list, DynamicArray<Edge>& temp, int start, int end) {
+        if (start >= end) {
+            return;
+        }
 
         int mid = start + (end - start) / 2;
-        sort(list, start, mid);
-        sort(list, mid + 1, end);
-        merge(list, start, mid, end);
+
+        sort(list, temp, start, mid);
+        sort(list, temp, mid + 1, end);
+
+        merge(list, temp, start, mid, end);
     }
 
 public:
-    static void sort(DynamicArray<double>& list) {
-        if (list.size() <= 1) return;
-        sort(list, 0, list.size() - 1);
-    }
+    static void sort(DynamicArray<Edge>& list) {
+        int n = list.size();
 
-    static void mergeRuns(DynamicArray<double>& array, int start, int mid, int end) {
-        if (start >= end) return;
+        if (n <= 1) {
+            return;
+        }
 
-        merge(array, start, mid, end);
+        DynamicArray<Edge> temp;
+
+        Edge emptyEdge = { 0, 0, 0 };
+
+        for (int i = 0; i < n; i++) {
+            temp.pushBack(emptyEdge);
+        }
+
+        sort(list, temp, 0, n - 1);
     }
 };
