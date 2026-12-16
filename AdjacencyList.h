@@ -1,19 +1,18 @@
 #pragma once
+#include <stdexcept>
 
 class AdjacencyList {
-private:
+public:
     struct NeighborNode {
         int vertexIndex;
         int weight;
         NeighborNode* next;
 
-        NeighborNode(int index, int w)
-            : vertexIndex(index), weight(w), next(nullptr) {
-        }
+        NeighborNode(int index, int w) : vertexIndex(index), weight(w), next(nullptr) {}
     };
 
+private:
     NeighborNode** heads;
-
     int countVertex;
 
 public:
@@ -28,7 +27,7 @@ public:
 
     void init(int count) {
         if (count < 0) {
-            return;
+            throw new std::invalid_argument("Invalid vertex count");
         }
 
         clear();
@@ -48,8 +47,7 @@ public:
 
     void addNeighbor(int vertexIndex, int neighborIndex, int weight) {
         if (vertexIndex < 0 || vertexIndex >= countVertex ||
-            neighborIndex < 0 || neighborIndex >= countVertex ||
-            weight <= 0 || weight > 1023) {
+            neighborIndex < 0 || neighborIndex >= countVertex || weight <= 0 || weight > 1023) {
             return;
         }
 

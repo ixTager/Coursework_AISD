@@ -1,6 +1,7 @@
 #pragma once
 
 #include "DoublyLinkedList.h"
+
 #include <stdexcept>
 
 template <typename T>

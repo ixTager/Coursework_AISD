@@ -8,9 +8,7 @@ public:
         Node* prev;
         Node* next;
 
-        Node(const T& val)
-            : data(val), prev(nullptr), next(nullptr) {
-        }
+        Node(const T& val) : data(val), prev(nullptr), next(nullptr) {}
     };
 
 private:
@@ -37,14 +35,12 @@ public:
 
         if (index < length / 2) {
             current = head;
-
             for (int i = 0; i < index; i++) {
                 current = current->next;
             }
         }
         else {
             current = tail;
-
             for (int i = length - 1; i > index; i--) {
                 current = current->prev;
             }
@@ -55,7 +51,6 @@ public:
 
     Node* getByVal(const T& data) const {
         Node* current = head;
-
         while (current != nullptr) {
             if (current->data == data) {
                 return current;

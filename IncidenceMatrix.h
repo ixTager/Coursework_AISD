@@ -39,8 +39,7 @@ public:
 
     int addEdge(int firstVertex, int secondVertex) {
         if (firstVertex < 0 || firstVertex >= countVertex ||
-            secondVertex < 0 || secondVertex >= countVertex ||
-            firstVertex == secondVertex) {
+            secondVertex < 0 || secondVertex >= countVertex || firstVertex == secondVertex) {
             throw std::out_of_range("Invalid vertex index");
         }
 
@@ -54,9 +53,8 @@ public:
         return countEdges++;
     }
 
-    int getValue(int vertexIndex, int edgeIndex) {
-        if (vertexIndex < 0 || vertexIndex >= countVertex ||
-            edgeIndex < 0 || edgeIndex >= countEdges) {
+    int getValue(int vertexIndex, int edgeIndex) const {
+        if (vertexIndex < 0 || vertexIndex >= countVertex || edgeIndex < 0 || edgeIndex >= countEdges) {
             throw std::out_of_range("Invalid matrix index");
         }
 
@@ -76,11 +74,11 @@ public:
         values.get(vertexIndex).set(edgeIndex, value);
     }
 
-    int getVertexCount() {
+    int getVertexCount() const {
         return countVertex;
     }
 
-    int getEdgeCount() {
+    int getEdgeCount() const {
         return countEdges;
     }
 };

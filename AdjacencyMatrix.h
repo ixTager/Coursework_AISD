@@ -35,7 +35,7 @@ public:
         }
     }
 
-    int getWeight(int firstIndex, int secondIndex) {
+    int getWeight(int firstIndex, int secondIndex) const {
         if (firstIndex < 0 || firstIndex >= countVertex ||
             secondIndex < 0 || secondIndex >= countVertex) {
             throw std::out_of_range("Invalid vertex index");
@@ -58,7 +58,7 @@ public:
         arrayWeight.get(secondIndex).set(firstIndex, weight);
     }
 
-    bool hasEdge(int firstIndex, int secondIndex) {
+    bool hasEdge(int firstIndex, int secondIndex) const {
         return getWeight(firstIndex, secondIndex) != 0;
     }
 
