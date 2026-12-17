@@ -117,10 +117,6 @@ public:
     return adjacencyMatrix.getWeight(firstIndex, secondIndex);
 }
 
-bool hasEdge(int firstIndex, int secondIndex) const {
-    return adjacencyMatrix.hasEdge(firstIndex, secondIndex);
-}
-
     int getVertexCount() const {
         return countVertex;
     }
@@ -139,5 +135,9 @@ bool hasEdge(int firstIndex, int secondIndex) const {
 
     IncidenceMatrix& getIncidenceMatrix() {
         return incidenceMatrix;
+    }
+
+    bool hasEdge(int firstIndex, int secondIndex) const {
+        return adjacencyMatrix.hasEdge(firstIndex, secondIndex);
     }
 };

@@ -7,14 +7,12 @@ class IncidenceMatrix {
 private:
     int countVertex;
     int countEdges;
-
     DynamicArray<DynamicArray<int>> values;
 
 public:
     IncidenceMatrix() : countVertex(0), countEdges(0) {}
 
-    IncidenceMatrix(int vertexCount)
-        : countVertex(0), countEdges(0) {
+    IncidenceMatrix(int vertexCount) : countVertex(0), countEdges(0) {
         init(vertexCount);
     }
 
@@ -62,8 +60,7 @@ public:
     }
 
     void setIncident(int vertexIndex, int edgeIndex, int value) {
-        if (vertexIndex < 0 || vertexIndex >= countVertex ||
-            edgeIndex < 0 || edgeIndex >= countEdges) {
+        if (vertexIndex < 0 || vertexIndex >= countVertex || edgeIndex < 0 || edgeIndex >= countEdges) {
             throw std::out_of_range("Invalid matrix index");
         }
 

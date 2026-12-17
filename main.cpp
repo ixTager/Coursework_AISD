@@ -138,8 +138,7 @@ int main() {
 
     for (int i = 0; i < result.size(); i++) {
         const Edge& e = result.get(i);
-        std::cout << graph.getVertex(e.indexVertexFrom).name
-            << ' ' << graph.getVertex(e.indexVertexTo).name << '\n';
+        std::cout << graph.getVertex(e.indexVertexFrom).name << ' ' << graph.getVertex(e.indexVertexTo).name << '\n';
     }
 
     std::cout << kruskal.getSummaryWeight() << '\n';

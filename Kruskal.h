@@ -55,7 +55,7 @@ public:
         for (int i = 0; i < edges.size(); i++) {
             Edge edge = edges.get(i);
 
-            if (ds.unite(edge.indexVertexFrom, edge.indexVertexTo)) {
+            if (ds.Union(edge.indexVertexFrom, edge.indexVertexTo)) {
                 mstEdges.pushBack(edge);
 
                 summaryWeight += edge.weight;
@@ -74,11 +74,12 @@ public:
         return summaryWeight;
     }
 
+    bool getIsConnected() {
+        return isConnected;
+    }
+
     DynamicArray<Edge>& getMSTEdges() {
         return mstEdges;
     }
 
-    bool getIsConnected() {
-        return isConnected;
-    }
 };

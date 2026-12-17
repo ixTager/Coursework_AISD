@@ -43,6 +43,10 @@ public:
         }
     }
 
+    int getSize() const {
+        return size;
+    }
+
     int find(int vertex) {
         if (vertex < 0 || vertex >= size) {
             throw std::out_of_range("Invalid vertex index");
@@ -55,7 +59,7 @@ public:
         return parent[vertex];
     }
 
-    bool unite(int firstVertex, int secondVertex) {
+    bool Union(int firstVertex, int secondVertex) {
         int rootFirst = find(firstVertex);
         int rootSecond = find(secondVertex);
 
@@ -77,12 +81,8 @@ public:
         return true;
     }
 
-    bool connected(int firstVertex, int secondVertex) {
+    bool isConnected(int firstVertex, int secondVertex) {
         return find(firstVertex) == find(secondVertex);
-    }
-
-    int getSize() const {
-        return size;
     }
 
     ~DisjointSet() {

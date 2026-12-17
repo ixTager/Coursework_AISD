@@ -5,8 +5,8 @@
 
 class AdjacencyMatrix {
 private:
-    DynamicArray<DynamicArray<int>> arrayWeight;
     int countVertex;
+    DynamicArray<DynamicArray<int>> arrayWeight;
 
 public:
     AdjacencyMatrix() : countVertex(0) {}

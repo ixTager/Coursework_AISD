@@ -38,7 +38,7 @@ public:
             return;
         }
 
-        heads = new NeighborNode * [countVertex];
+        heads = new NeighborNode*[countVertex];
 
         for (int i = 0; i < countVertex; i++) {
             heads[i] = nullptr;
