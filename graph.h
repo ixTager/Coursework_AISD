@@ -5,6 +5,8 @@
 #include "AdjacencyMatrix.h"
 #include "AdjacencyList.h"
 #include "IncidenceMatrix.h"
+#include "Stack.h"
+#include "Queue.h"
 
 #include <stdexcept>
 
@@ -95,6 +97,83 @@ public:
         incidenceMatrix.addEdge(firstIndex, secondIndex);
 
         return true;
+    }
+
+
+    DynamicArray<int> bfs(int start) {
+        if (start < 0 || start >= countVertex) {
+            throw std::out_of_range("Invalid start vertex");
+        }
+
+        DynamicArray<int> order;
+        DynamicArray<bool> visited;
+        for (int i = 0; i < countVertex; i++) {
+            visited.pushBack(false);
+        }
+
+        Queue<int> queue;
+        visited.set(start, true);
+        queue.push(start);
+
+        while (!queue.isEmpty()) {
+            int vertex = queue.front();
+            queue.pop();
+            order.pushBack(vertex);
+
+            AdjacencyList::NeighborNode* node = adjacencyList.getHead(vertex);
+            while (node != nullptr) {
+                if (!visited.get(node->vertexIndex)) {
+                    visited.set(node->vertexIndex, true);
+                    queue.push(node->vertexIndex);
+                }
+                node = node->next;
+            }
+        }
+
+        return order;
+    }
+
+    DynamicArray<int> dfs(int start) {
+        if (start < 0 || start >= countVertex) {
+            throw std::out_of_range("Invalid start vertex");
+        }
+
+        DynamicArray<int> order;
+        DynamicArray<bool> visited;
+        for (int i = 0; i < countVertex; i++) {
+            visited.pushBack(false);
+        }
+
+        Stack<int> stack;
+        stack.push(start);
+
+        while (!stack.isEmpty()) {
+            int vertex = stack.top();
+            stack.pop();
+
+            if (visited.get(vertex)) {
+                continue;
+            }
+
+            visited.set(vertex, true);
+            order.pushBack(vertex);
+
+            for (int next = countVertex - 1; next >= 0; next--) {
+                if (adjacencyMatrix.hasEdge(vertex, next) && !visited.get(next)) {
+                    stack.push(next);
+                }
+            }
+        }
+
+        return order;
+    }
+
+    bool isConnected() {
+        if (countVertex == 0) {
+            return false;
+        }
+
+        return bfs(0).size() == countVertex;
     }
 
     const Vertex& getVertex(int index) const {

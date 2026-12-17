@@ -27,7 +27,7 @@ public:
 
     void init(int count) {
         if (count < 0) {
-            throw new std::invalid_argument("Invalid vertex count");
+            throw std::invalid_argument("Invalid vertex count");
         }
 
         clear();

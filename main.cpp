@@ -2,7 +2,7 @@
 #include <sstream>
 #include <string>
 
-#include "Graph.h"
+#include "graph.h"
 #include "Kruskal.h"
 
 int main() {
@@ -85,6 +85,11 @@ int main() {
             std::cerr << "Error: invalid matrix\n";
             return 1;
         }
+    }
+
+    if (!graph.isConnected()) {
+        std::cerr << "Error: graph is disconnected\n";
+        return 1;
     }
 
     Kruskal kruskal(graph);
